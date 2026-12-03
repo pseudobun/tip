@@ -21,6 +21,7 @@ final class BarManager: ProviderHost {
     private(set) var expanded: Set<String> = []
     private(set) var zen = false
     let popup = PopupController()
+    private lazy var menuBar = MenuBarWatcher(manager: self)
     private var dirty = false
     /// How the next redraw moves: none, an item's content (short) or the layout (full duration).
     enum Motion: Int, Comparable {
@@ -44,6 +45,7 @@ final class BarManager: ProviderHost {
 
     func start() {
         rebuild()
+        menuBar.start()
         let nc = NotificationCenter.default
         nc.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
@@ -116,6 +118,7 @@ final class BarManager: ProviderHost {
         let changed = displays != infos.map(\.0)
         displays = infos.map(\.0)
         if changed { providers.values.forEach { $0.event("display_change", [:]) } }
+        menuBar.refresh()
         markDirty()
     }
 
