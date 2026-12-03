@@ -471,7 +471,7 @@ final class BarPanel: NSPanel {
         isOpaque = false
         backgroundColor = .clear
         hasShadow = false
-        // Under the system menu bar (layer 24): when it slides down it covers tip.
+        // Under the system menu bar (layer 24) until MenuBarWatcher lifts it over an auto-hidden one.
         level = NSWindow.Level(rawValue: NSWindow.Level.mainMenu.rawValue - 1)
         collectionBehavior = [.canJoinAllSpaces, .stationary, .fullScreenAuxiliary, .ignoresCycle]
         isMovable = false
