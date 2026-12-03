@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.0-beta.10](https://github.com/pseudobun/tip/compare/v0.1.0-beta.9...v0.1.0-beta.10) (2026-12-03)
+
+
+### Bug Fixes
+
+* **bar:** keep the bar clickable under an auto-hidden menu bar ([#25](https://github.com/pseudobun/tip/issues/25)) ([9629ec0](https://github.com/pseudobun/tip/commit/9629ec01a0e0950d9ce21ea6f101a84478c58e59))
+
 ## [0.1.0-beta.9](https://github.com/pseudobun/tip/compare/v0.1.0-beta.8...v0.1.0-beta.9) (2026-11-15)
 
 
