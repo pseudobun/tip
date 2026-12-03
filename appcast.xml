@@ -6,6 +6,18 @@
     <description>tip releases</description>
     <language>en</language>
     <item>
+      <title>tip 0.1.0-beta.10</title>
+      <pubDate>Thu, 03 Dec 2026 11:17:54 +0000</pubDate>
+      <sparkle:version>27</sparkle:version>
+      <sparkle:shortVersionString>0.1.0-beta.10</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+      <description><![CDATA[<style>body{font:13px -apple-system,sans-serif;margin:12px 14px;color:#222}h3{font-size:13px;margin:12px 0 4px}ul{padding-left:18px;margin:4px 0}li{margin:2px 0}code{font:12px ui-monospace,monospace}a{color:#0a64d0}@media(prefers-color-scheme:dark){body{color:#ddd}a{color:#6ab0ff}}</style><h3>Bug Fixes</h3>
+<ul>
+<li><b>bar:</b> keep the bar clickable under an auto-hidden menu bar (<a href="https://github.com/pseudobun/tip/issues/25">#25</a>) (<a href="https://github.com/pseudobun/tip/commit/9629ec01a0e0950d9ce21ea6f101a84478c58e59">9629ec0</a>)</li>
+</ul><p><a href="https://github.com/pseudobun/tip/releases/tag/v0.1.0-beta.10">Release on GitHub</a></p>]]></description>
+      <enclosure url="https://github.com/pseudobun/tip/releases/download/v0.1.0-beta.10/tip-0.1.0-beta.10-macos.zip" type="application/octet-stream" sparkle:edSignature="gMPefEqZS4Xx3F3BzfKnohE0s+W0RBxjIbx6+p+Vt0TQc8YXLlgzyjpS1iLUqpuW5qlMVO1qx3J+iic6uKrpAg==" length="2486236"/>
+    </item>
+    <item>
       <title>tip 0.1.0-beta.9</title>
       <pubDate>Sun, 15 Nov 2026 23:18:49 +0000</pubDate>
       <sparkle:version>25</sparkle:version>
