@@ -7,6 +7,9 @@ These need a person and real hardware; run them before a release.
       reach it hide (the order stays), the center zone is empty.
 - [ ] **Display hot-plug**: plug and unplug an external display; a bar appears and goes within a
       second, workspaces move to the right bar, `tip status` lists the displays.
+- [ ] **Full screen**: ⌃⌘F in a browser and a player's own full screen (mpv `--native-fs=no`): that
+      display's bar goes, the others stay, and it comes back after, also when the player quits.
+      A window zoomed over the whole display (menu bar set to hide) keeps the bar.
 - [ ] **Sleep / wake**: after waking, the clock is right at once, markets refresh within ~10 s,
       battery and network are current.
 - [ ] **Cable plug**: plug Ethernet in and out, then an iPhone over USB: the network icon changes

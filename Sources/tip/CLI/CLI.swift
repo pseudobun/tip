@@ -112,7 +112,7 @@ enum CLI {
         print("theme    \(s["theme"] ?? "")\(s["zen"] as? Bool == true ? "  (zen)" : "")")
         print("paw      \(s["paw"] ?? "")")
         for d in (s["displays"] as? [[String: Any]]) ?? [] {
-            print("display  \(d["name"] ?? "")\(d["builtin"] as? Bool == true ? " (built-in)" : "")\(d["main"] as? Bool == true ? " (main)" : "")")
+            print("display  \(d["name"] ?? "")\(d["builtin"] as? Bool == true ? " (built-in)" : "")\(d["main"] as? Bool == true ? " (main)" : "")\(d["hidden"] as? Bool == true ? " (hidden: full screen)" : "")")
         }
         let providers = (s["providers"] as? [[String: Any]]) ?? []
         print("items    " + providers.map { "\($0["item"] ?? "")\($0["running"] as? Bool == true ? "" : " (off)")" }.joined(separator: ", "))

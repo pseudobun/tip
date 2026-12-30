@@ -126,7 +126,7 @@ SketchyBar's edge-spacer / zero-width-frame / inset tricks disappear: islands ow
 
 ### Rendering
 
-- One borderless `NSPanel` per display (`.statusBar` level, `canJoinAllSpaces`, `fullScreenAuxiliary`, ignores mouse outside item rects via `hitTest`). Recreated only on `NSApplication.didChangeScreenParametersNotification`.
+- One borderless `NSPanel` per display (`.statusBar` level, `canJoinAllSpaces`, `fullScreenAuxiliary`, ignores mouse outside item rects via `hitTest`). Recreated only on `NSApplication.didChangeScreenParametersNotification`. Ordered out while a full-screen window is on its display (`FullScreenWatcher`).
 - **Layer-backed, no SwiftUI in the bar.** Each item = one `CALayer` with sublayers for icon, label, graph. Text pre-shaped with CoreText into `CATextLayer`-free bitmaps cached by (string, font, colour, scale); SF Symbols rendered via `NSImage(systemSymbolName:)` at the exact point size and cached (no PUA code points, no "find the glyph" hunting).
 - Layout solver in `TipCore`: measures items, places islands into left / center / right zones, avoids the notch using `NSScreen.auxiliaryTopLeftArea` / `auxiliaryTopRightArea`. When center content does not fit beside the notch it moves into a configurable fallback zone or hides — no hard-coded `notch_width`.
 - Animations: `CABasicAnimation` / `CASpringAnimation` with paw's easing set (`easeOutCubic`, `easeOutQuint`, spring `1 − e^{−7t}·cos 5t`), `durationMs` configurable, everything instant under Reduce Motion.

@@ -72,7 +72,15 @@ final class Bar {
         glassContent.frame = root.bounds
         view.frame = root.bounds
         view.layer?.contentsScale = screen.backingScaleFactor
-        panel.orderFrontRegardless()
+        if !hidden { panel.orderFrontRegardless() }
+    }
+
+    /// Off screen, while a full-screen window has the display.
+    var hidden = false {
+        didSet {
+            guard hidden != oldValue else { return }
+            if hidden { panel.orderOut(nil) } else { panel.orderFrontRegardless() }
+        }
     }
 
     /// The notch's x range in bar coordinates, if the display has one.

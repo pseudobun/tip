@@ -22,6 +22,7 @@ final class BarManager: ProviderHost {
     private(set) var zen = false
     let popup = PopupController()
     private lazy var menuBar = MenuBarWatcher(manager: self)
+    private lazy var fullScreen = FullScreenWatcher(manager: self)
     private var dirty = false
     /// How the next redraw moves: none, an item's content (short) or the layout (full duration).
     enum Motion: Int, Comparable {
@@ -46,6 +47,7 @@ final class BarManager: ProviderHost {
     func start() {
         rebuild()
         menuBar.start()
+        fullScreen.start()
         let nc = NotificationCenter.default
         nc.addObserver(forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
@@ -113,13 +115,21 @@ final class BarManager: ProviderHost {
             let bar = bars[info.id] ?? Bar(display: info, screen: screen)
             bar.manager = self
             bars[info.id] = bar
+            bar.hidden = fullScreen.displays.contains(info.id)
             bar.place(on: screen, config: cfg)
         }
         let changed = displays != infos.map(\.0)
         displays = infos.map(\.0)
         if changed { providers.values.forEach { $0.event("display_change", [:]) } }
         menuBar.refresh()
+        fullScreen.refresh()
         markDirty()
+    }
+
+    /// A full-screen window came or went: its display's bar goes or comes back.
+    func fullScreenChanged() {
+        for (id, bar) in bars { bar.hidden = fullScreen.displays.contains(id) }
+        popup.close()
     }
 
     func screen(for id: CGDirectDisplayID) -> NSScreen? {
@@ -380,7 +390,7 @@ final class BarManager: ProviderHost {
         case .zen(let on): setZen(on ?? !zen)
         case .popup:
             guard let node else { return }
-            let bar = bar ?? bars.values.first { $0.rect(of: node) != nil }
+            let bar = bar ?? bars.values.first { !$0.hidden && $0.rect(of: node) != nil }
             guard let bar, let rect = bar.rect(of: node) else { return }
             let id = item(of: node)
             let rows = content(node, display: bar.display.id)?.popup.flatMap { $0.isEmpty ? nil : $0 }
@@ -452,7 +462,7 @@ final class BarManager: ProviderHost {
                     }]
                 }
             }
-            bars.append(["display": d.name, "id": d.id, "builtin": d.builtin, "main": d.isMain,
+            bars.append(["display": d.name, "id": d.id, "builtin": d.builtin, "main": d.isMain, "hidden": self.bars[d.id]?.hidden ?? false,
                          "left": zone(m.left), "center": zone(m.center), "right": zone(m.right)])
         }
         return ["bars": bars, "zen": zen, "theme": style.theme.id, "providers": providers.keys.sorted().map { ["id": $0, "running": providers[$0]!.running] },

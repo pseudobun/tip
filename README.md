@@ -165,6 +165,12 @@ through as Spotlight does, 1 comes close to solid cards. Both are in Settings �
 `glass: false` (Settings → Appearance → Liquid Glass) keeps the theme's solid cards;
 `bar.material: "glass"` adds one glass strip behind the whole bar. Reduce Motion or
 `animation.enabled: false` turns the motion off, not the glass.
+
+### Full screen
+
+While a full-screen window is on a display, native or an app's own borderless one, the bar there
+hides; other displays keep theirs. It comes back after. `tip status` shows which bars are hidden.
+
 ### Zen mode
 
 Click the clock (or `tip zen`, or `zen.hotkey`) to hide everything but `zen.keep`.
