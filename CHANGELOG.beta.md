@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.0-beta.11](https://github.com/pseudobun/tip/compare/v0.1.0-beta.10...v0.1.0-beta.11) (2026-12-30)
+
+
+### Bug Fixes
+
+* **bar:** hide the bar on a display with a full-screen window ([187db01](https://github.com/pseudobun/tip/commit/187db0190e2a7f3ed2c089caa4e9b6d1d624e3e6))
+
 ## [0.1.0-beta.10](https://github.com/pseudobun/tip/compare/v0.1.0-beta.9...v0.1.0-beta.10) (2026-12-03)
 
 
